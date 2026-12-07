@@ -52,9 +52,9 @@ a:focus-visible {
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(8rem, 23vw, 16rem);
+  grid-template-columns: minmax(0, 1fr) clamp(8rem, 19vw, 13rem);
   align-items: center;
-  gap: clamp(2rem, 7vw, 7rem);
+  gap: clamp(1.5rem, 4vw, 3.5rem) clamp(2rem, 7vw, 7rem);
   padding-block: clamp(3.5rem, 8vw, 7.5rem);
 }
 
@@ -83,11 +83,28 @@ h1 {
   line-height: 1.55;
 }
 
+.hero-details {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+}
+
+.translation-cartoon {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+}
+
+.hero-details .intro:first-child { margin-top: 0; }
+
 .identity {
   display: grid;
   place-items: center;
   aspect-ratio: 1;
-  padding: 14%;
+  padding: clamp(.65rem, 2vw, 1.85rem);
   border: 1px solid var(--line);
   border-radius: 50%;
   background: var(--panel);
@@ -151,6 +168,7 @@ h1 {
 
 @media (max-width: 46rem) {
   .hero { gap: 1.5rem; }
+  .hero-details { grid-template-columns: 1fr; }
   .projects, .directory { grid-template-columns: 1fr; }
 }
 
